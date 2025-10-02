@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "---> Starting application with custom run script"
+# Call the default run script
+exec /usr/libexec/s2i/run

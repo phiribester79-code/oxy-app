@@ -1,0 +1,27 @@
+#!/bin/bash
+# Custom assemble script for oxy application
+
+echo "---> Running custom assemble script"
+
+# Run the default assemble script first
+# This installs httpd and sets up the environment
+/usr/libexec/s2i/assemble
+
+echo "---> Custom assemble: Copying HTML files"
+# Copy all HTML files to document root
+cp -Rf /tmp/src/*.html ./
+
+echo "---> Custom assemble: Generating build info"
+# Get current date in YYYY-mm-dd format
+BUILD_DATE=$(date "+%Y-%m-%d")
+
+# Process info.html template
+if [ -f /tmp/src/info.html.template ]; then
+    sed "s/BUILD_DATE_PLACEHOLDER/$BUILD_DATE/" /tmp/src/info.html.template > ./info.html
+    echo "Info page created with build date: $BUILD_DATE"
+fi
+
+echo "---> Custom assemble: Listing files in document root"
+ls -la ./
+
+echo "---> Custom assemble script completed"
